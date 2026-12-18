@@ -1,0 +1,132 @@
+[
+  {
+    "id": 16,
+    "title": "Catalog lookup should raise a domain error for missing products",
+    "target": "catalog.py",
+    "summary": "A missing product currently leaks a raw KeyError.",
+    "expected": "Raise a documented CatalogError that includes the missing product ID; keep successful lookups unchanged.",
+    "acceptance": "Test existing and missing IDs.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 17,
+    "title": "Order IDs collide after service restart",
+    "target": "orders.py",
+    "summary": "IDs restart at 1 for every new OrderService instance sharing a backing store in a future persistent implementation.",
+    "expected": "Introduce an injectable ID factory with a safe default while retaining current in-memory behavior.",
+    "acceptance": "Test deterministic injected IDs and uniqueness within one service.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 18,
+    "title": "Tax calculation accepts rates outside the valid range",
+    "target": "pricing.py",
+    "summary": "Negative or greater-than-one tax rates produce nonsensical totals.",
+    "expected": "Validate tax rates are between 0 and 1 inclusive.",
+    "acceptance": "Test boundaries and invalid rates.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 19,
+    "title": "Catalog search does not trim user query",
+    "target": "catalog.py",
+    "summary": "A query with leading or trailing spaces fails to match product names.",
+    "expected": "Trim query whitespace before matching; an empty query should return all active products.",
+    "acceptance": "Test whitespace, empty, and case-insensitive searches.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 20,
+    "title": "Order cancellation should reject completed orders",
+    "target": "orders.py",
+    "summary": "A completed order can currently be cancelled and stock restored.",
+    "expected": "Disallow cancellation of completed orders with OrderError and do not mutate inventory.",
+    "acceptance": "Test pending, cancelled, and completed states.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 21,
+    "title": "Average order value counts cancelled orders",
+    "target": "analytics.py",
+    "summary": "Cancelled orders are included in average order value.",
+    "expected": "Exclude cancelled orders from the average; return 0.0 when no eligible orders remain.",
+    "acceptance": "Test mixed and all-cancelled input.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 22,
+    "title": "Notification drain should reject boolean limits",
+    "target": "notifications.py",
+    "summary": "Because bool is an int subclass, True is accepted as a limit of one.",
+    "expected": "Reject booleans as limits while continuing to accept non-negative integers.",
+    "acceptance": "Test True, False, 0, and positive integers.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 23,
+    "title": "Discounts can make an order total negative",
+    "target": "pricing.py",
+    "summary": "Large or malformed future discount rates could produce a negative amount.",
+    "expected": "Clamp or validate discount application so the payable amount cannot be below zero.",
+    "acceptance": "Test ordinary codes and extreme input conditions.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 24,
+    "title": "Token hash concatenation is ambiguous",
+    "target": "auth.py",
+    "summary": "Concatenating secret and token without a delimiter creates avoidable ambiguity in the input encoding.",
+    "expected": "Use an unambiguous keyed HMAC construction and provide a migration-safe compatibility strategy.",
+    "acceptance": "Test known vectors, verification, and legacy compatibility policy.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  },
+  {
+    "id": 25,
+    "title": "Recent cutoff accepts negative day counts",
+    "target": "analytics.py",
+    "summary": "A negative number of days returns a future cutoff.",
+    "expected": "Reject negative day counts with ValueError; zero remains valid.",
+    "acceptance": "Test negative, zero, and positive values.",
+    "labels": [
+      "bug",
+      "patchpilot-lab"
+    ],
+    "body_template": "standard"
+  }
+]
